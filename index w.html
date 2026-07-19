@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ─── API KEY OVERLAY ─── -->
+    <div class="api-overlay" id="apiOverlay" role="dialog" aria-modal="true">
+        <div class="api-modal fade-in-up">
+            <span class="icon-big">🌤️</span>
+            <h2>Weather Dashboard</h2>
+            <p>
+                Enter your <strong>OpenWeatherMap</strong> API key to get started.
+                Get a free key at
+                <a href="https://openweathermap.org/api" target="_blank" rel="noopener">openweathermap.org</a>.
+            </p>
+            <input type="text" id="apiKeyInput" placeholder="Paste your API key here…" autofocus />
+            <button class="btn-primary" id="saveApiKeyBtn">Continue →</button>
+            <div class="error-msg" id="apiError"></div>
+        </div>
+    </div>
+
+    <!-- ─── APP ─── -->
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">☀️</div>
+                <h1>Weather<span>Dash</span></h1>
+            </div>
+            <div class="search-wrap">
+                <input type="text" id="searchInput" placeholder="Search city…" aria-label="Search for a city" />
+                <button id="searchBtn">🔍 Search</button>
+            </div>
+            <div class="unit-toggle" role="group" aria-label="Temperature unit toggle">
+                <button class="active" data-unit="metric" aria-pressed="true">°C</button>
+                <button data-unit="imperial" aria-pressed="false">°F</button>
+            </div>
+        </header>
+
+        <!-- Main Card -->
+        <main class="main-card" id="mainCard">
+            <!-- Content rendered by JS -->
+            <div id="weatherContent">
+                <!-- Loading state shown initially -->
+                <div class="loading-shimmer fade-in">
+                    <div class="shimmer-line short"></div>
+                    <div class="shimmer-line medium"></div>
+                    <div class="shimmer-line"></div>
+                    <div class="shimmer-grid">
+                        <div class="shimmer-box"></div>
+                        <div class="shimmer-box"></div>
+                        <div class="shimmer-box"></div>
+                        <div class="shimmer-box"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
