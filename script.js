@@ -2,7 +2,7 @@
 //  STATE
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const state = {
-    apiKey: localStorage.getItem('owm_api_key') || '',
+    apiKey: localStorage.setItem('owm_api_key','a127db93dd0bd1ad7e3d1bee13675682');
     unit: 'metric', // 'metric' | 'imperial'
     city: 'London',
     data: null, // current weather
